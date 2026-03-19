@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SerVivet – Medicina para Mascotas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green: #2d6a4f;
+      --green-light: #52b788;
+      --green-pale: #d8f3dc;
+      --yellow: #f9c74f;
+      --orange: #f3722c;
+      --cream: #fefae0;
+      --dark: #1b1b1b;
+      --gray: #6b7280;
+      --white: #ffffff;
+      --radius: 18px;
+      --shadow: 0 8px 32px rgba(45,106,79,0.12);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top:0; z-index:100;
+      background: var(--white);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight:700;
+      color: var(--green);
+      display:flex; align-items:center; gap:8px;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-links { display:flex; gap:24px; list-style:none; }
+    .nav-links a {
+      text-decoration:none; color: var(--dark);
+      font-weight:600; font-size:.93rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      background: var(--green); color:#fff;
+      border:none; border-radius:30px;
+      padding: 9px 22px; font-family:'Nunito',sans-serif;
+      font-weight:700; font-size:.9rem;
+      cursor:pointer; transition: background .2s, transform .15s;
+      text-decoration:none;
+    }
+    .nav-cta:hover { background: var(--green-light); transform:scale(1.04); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 88vh;
+      background: linear-gradient(135deg, var(--green) 0%, #1b4332 60%, #081c15 100%);
+      display: flex; align-items: center;
+      padding: 60px 8%;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content:'';
+      position:absolute; inset:0;
+      background: radial-gradient(ellipse at 70% 40%, rgba(82,183,136,.18) 0%, transparent 70%);
+    }
+    .paw-bg {
+      position:absolute; right:-60px; bottom:-40px;
+      font-size:22rem; opacity:.05; user-select:none;
+      line-height:1;
+    }
+    .hero-content { max-width: 580px; position:relative; z-index:1; }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:6px;
+      background: rgba(255,255,255,.12);
+      color: var(--yellow);
+      border:1px solid rgba(249,199,79,.3);
+      padding: 6px 16px; border-radius:30px;
+      font-size:.82rem; font-weight:700;
+      letter-spacing:.05em; text-transform:uppercase;
+      margin-bottom:24px;
+    }
+    .hero h1 {
+      font-family:'Playfair Display',serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      color:#fff; line-height:1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 em { color: var(--green-light); font-style:normal; }
+    .hero p {
+      font-size:1.08rem; color:rgba(255,255,255,.8);
+      line-height:1.7; margin-bottom:36px;
+    }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+    .btn-primary {
+      background: var(--yellow); color: var(--dark);
+      border:none; border-radius:30px;
+      padding:13px 30px; font-family:'Nunito',sans-serif;
+      font-weight:800; font-size:1rem;
+      cursor:pointer; transition:.2s; text-decoration:none;
+      display:inline-block;
+    }
+    .btn-primary:hover { background:#ffe066; transform:translateY(-2px); }
+    .btn-outline {
+      background:transparent; color:#fff;
+      border:2px solid rgba(255,255,255,.4);
+      border-radius:30px; padding:13px 30px;
+      font-family:'Nunito',sans-serif;
+      font-weight:700; font-size:1rem;
+      cursor:pointer; transition:.2s; text-decoration:none;
+      display:inline-block;
+    }
+    .btn-outline:hover { border-color:#fff; background:rgba(255,255,255,.08); }
+    .hero-stats {
+      display:flex; gap:32px; margin-top:48px; flex-wrap:wrap;
+    }
+    .stat { color:#fff; }
+    .stat strong { font-size:1.8rem; font-weight:900; color:var(--green-light); display:block; }
+    .stat span { font-size:.82rem; opacity:.7; }
+
+    /* ── SECTION TITLE ── */
+    .section-tag {
+      display:inline-block;
+      background: var(--green-pale); color:var(--green);
+      padding:4px 14px; border-radius:20px;
+      font-size:.78rem; font-weight:800;
+      text-transform:uppercase; letter-spacing:.08em;
+      margin-bottom:10px;
+    }
+    .section-title {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(1.7rem,3vw,2.4rem);
+      color: var(--dark); margin-bottom:10px;
+    }
+    .section-sub { color:var(--gray); font-size:1rem; line-height:1.6; max-width:540px; }
+
+    /* ── DELIVERY BANNER ── */
+    .delivery {
+      background: var(--green);
+      padding: 60px 8%;
+      display:flex; align-items:center; gap:48px; flex-wrap:wrap;
+    }
+    .delivery-icon { font-size:5rem; }
+    .delivery-text { flex:1; min-width:220px; }
+    .delivery-text h2 {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(1.5rem,3vw,2.2rem);
+      color:#fff; margin-bottom:10px;
+    }
+    .delivery-text p { color:rgba(255,255,255,.8); font-size:1rem; line-height:1.65; }
+    .delivery-list {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+      gap:12px; margin-top:18px; list-style:none;
+    }
+    .delivery-list li {
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.2);
+      border-radius:10px; padding:10px 16px;
+      color:#fff; font-weight:600; font-size:.9rem;
+      display:flex; align-items:center; gap:8px;
+    }
+    .delivery-list li::before { content:'🐾'; font-size:.85rem; }
+
+    /* ── PRODUCTS ── */
+    .products-section {
+      padding: 80px 8%;
+      background: var(--white);
+    }
+    .products-header { margin-bottom:40px; }
+    .products-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+      gap:24px;
+    }
+    .product-card {
+      border-radius:var(--radius);
+      background: var(--cream);
+      border:2px solid var(--green-pale);
+      overflow:hidden;
+      transition: transform .2s, box-shadow .2s;
+      display:flex; flex-direction:column;
+    }
+    .product-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+    .product-img-wrap {
+      width:100%; aspect-ratio:4/3;
+      background: var(--green-pale);
+      display:flex; align-items:center; justify-content:center;
+      overflow:hidden; position:relative;
+    }
+    .product-img-wrap img {
+      width:100%; height:100%; object-fit:cover;
+    }
+    .product-img-placeholder {
+      font-size:4rem; opacity:.4;
+    }
+    .product-img-label {
+      position:absolute; bottom:8px; right:8px;
+      background:rgba(0,0,0,.4); color:#fff;
+      font-size:.7rem; padding:3px 8px; border-radius:8px;
+      font-weight:600;
+    }
+    .product-body { padding:18px; flex:1; display:flex; flex-direction:column; }
+    .product-name { font-size:1.08rem; font-weight:800; color:var(--dark); margin-bottom:4px; }
+    .product-price {
+      font-size:1.3rem; font-weight:900;
+      color: var(--green); margin-bottom:6px;
+    }
+    .product-desc { font-size:.85rem; color:var(--gray); line-height:1.55; flex:1; margin-bottom:14px; }
+    .btn-add {
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      background: var(--green); color:#fff;
+      border:none; border-radius:12px; padding:11px;
+      font-family:'Nunito',sans-serif; font-weight:800;
+      font-size:.92rem; cursor:pointer; transition:.2s;
+    }
+    .btn-add:hover { background:var(--green-light); }
+    .btn-add.added { background: var(--orange); }
+    .btn-add .plus { font-size:1.2rem; line-height:1; }
+
+    /* ── CART PANEL ── */
+    .cart-bar {
+      position:fixed; bottom:90px; right:24px; z-index:200;
+      background:#fff; border-radius:var(--radius);
+      box-shadow:0 12px 48px rgba(0,0,0,.18);
+      width:320px; max-height:65vh;
+      display:none; flex-direction:column;
+      overflow:hidden; border:2px solid var(--green-pale);
+    }
+    .cart-bar.open { display:flex; }
+    .cart-bar-header {
+      background:var(--green); color:#fff;
+      padding:14px 18px; font-weight:800; font-size:1rem;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .cart-bar-body { overflow-y:auto; flex:1; padding:14px 18px; }
+    .cart-item {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:8px 0; border-bottom:1px solid var(--green-pale);
+      font-size:.88rem;
+    }
+    .cart-item-name { font-weight:700; color:var(--dark); flex:1; }
+    .cart-item-qty {
+      display:flex; align-items:center; gap:6px; margin-left:8px;
+    }
+    .qty-btn {
+      background:var(--green-pale); border:none; border-radius:6px;
+      width:24px; height:24px; font-size:1rem; cursor:pointer;
+      font-weight:700; color:var(--green); display:flex; align-items:center; justify-content:center;
+    }
+    .cart-item-price { color:var(--green); font-weight:800; margin-left:10px; }
+    .cart-empty { color:var(--gray); font-size:.9rem; text-align:center; padding:24px 0; }
+    .cart-footer { padding:14px 18px; border-top:2px solid var(--green-pale); }
+    .cart-total { font-weight:900; font-size:1.1rem; color:var(--dark); margin-bottom:10px; }
+    .btn-send-wa {
+      width:100%; background:#25d366; color:#fff;
+      border:none; border-radius:12px; padding:12px;
+      font-family:'Nunito',sans-serif; font-weight:800; font-size:.95rem;
+      cursor:pointer; transition:.2s; display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .btn-send-wa:hover { background:#1ebe5d; }
+    .btn-clear-cart {
+      width:100%; background:transparent; color:var(--gray);
+      border:1px solid #ddd; border-radius:12px; padding:8px;
+      font-family:'Nunito',sans-serif; font-size:.82rem; font-weight:600;
+      cursor:pointer; margin-top:6px; transition:.2s;
+    }
+    .btn-clear-cart:hover { color:var(--orange); border-color:var(--orange); }
+    .cart-badge {
+      position:fixed; bottom:104px; right:18px; z-index:201;
+      background:var(--orange); color:#fff;
+      width:22px; height:22px; border-radius:50%;
+      font-size:.7rem; font-weight:900;
+      display:none; align-items:center; justify-content:center;
+      pointer-events:none;
+    }
+    .cart-badge.show { display:flex; }
+
+    /* ── MORE BANNER ── */
+    .more-banner {
+      background: linear-gradient(90deg, var(--green-pale) 0%, var(--cream) 100%);
+      border-radius:var(--radius); margin:0 8% 20px;
+      padding:28px 32px;
+      display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+    }
+    .more-banner p { font-size:1.05rem; font-weight:700; color:var(--dark); flex:1; min-width:220px; }
+    .more-banner a {
+      background: var(--green); color:#fff;
+      border-radius:30px; padding:11px 24px;
+      font-weight:800; font-size:.9rem; text-decoration:none;
+      display:inline-flex; align-items:center; gap:8px;
+      transition:.2s;
+    }
+    .more-banner a:hover { background:var(--green-light); }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      background: var(--dark);
+      padding: 70px 8%;
+      display:flex; gap:48px; flex-wrap:wrap; align-items:flex-start;
+    }
+    .contact-section .section-title { color:#fff; }
+    .contact-section .section-sub { color:rgba(255,255,255,.6); }
+    .contact-info { flex:1; min-width:240px; }
+    .contact-items { margin-top:28px; display:flex; flex-direction:column; gap:16px; }
+    .contact-item {
+      display:flex; align-items:center; gap:14px;
+      background:rgba(255,255,255,.06); border-radius:12px;
+      padding:14px 18px;
+    }
+    .contact-item-icon { font-size:1.4rem; }
+    .contact-item-text { color:rgba(255,255,255,.85); font-size:.95rem; }
+    .contact-item-text strong { color:#fff; display:block; font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; margin-bottom:2px; }
+
+    /* ── FLOATING WA ── */
+    .wa-float {
+      position:fixed; bottom:24px; right:24px; z-index:300;
+      background: #25d366; color:#fff;
+      width:58px; height:58px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 6px 24px rgba(37,211,102,.45);
+      cursor:pointer; text-decoration:none;
+      transition:transform .2s, box-shadow .2s;
+      font-size:1.75rem;
+    }
+    .wa-float:hover { transform:scale(1.1); box-shadow:0 8px 30px rgba(37,211,102,.6); }
+
+    /* ── CART TOGGLE ── */
+    .cart-toggle {
+      position:fixed; bottom:90px; right:24px; z-index:299;
+      background: var(--green); color:#fff;
+      width:54px; height:54px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:var(--shadow);
+      cursor:pointer; border:none; font-size:1.4rem;
+      transition:transform .2s;
+    }
+    .cart-toggle:hover { transform:scale(1.08); }
+
+    /* ── FOOTER ── */
+    footer {
+      background:#111; color:rgba(255,255,255,.4);
+      text-align:center; padding:20px 8%;
+      font-size:.82rem;
+    }
+    footer span { color:var(--green-light); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:640px){
+      .nav-links { display:none; }
+      .hero { padding:48px 6%; }
+      .delivery { padding:48px 6%; }
+      .products-section { padding:60px 6%; }
+      .contact-section { padding:60px 6%; }
+      .more-banner { margin:0 6% 20px; }
+      .cart-bar { width:calc(100vw - 48px); right:24px; }
+    }
+
+    /* animations */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(28px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+    .hero-content > * {
+      animation: fadeUp .6s ease both;
+    }
+    .hero-content > *:nth-child(1){ animation-delay:.05s }
+    .hero-content > *:nth-child(2){ animation-delay:.15s }
+    .hero-content > *:nth-child(3){ animation-delay:.25s }
+    .hero-content > *:nth-child(4){ animation-delay:.35s }
+    .hero-content > *:nth-child(5){ animation-delay:.45s }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🐾 Servi<span>Vet</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a class="nav-cta" href="https://wa.me/50376803203" target="_blank">💬 WhatsApp</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="paw-bg">🐾</div>
+  <div class="hero-content">
+    <div class="hero-badge">🚚 Delivery disponible · Envíos seguros</div>
+    <h1>Medicina y cuidado<br/>para tu <em>mascota</em></h1>
+    <p>En SerVivet encontrarás todo lo que tu perro o gato necesita: medicamentos, accesorios, estética y mucho más. Con la confianza y calidez que merece tu familia peluda.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#productos">Ver productos</a>
+      <a class="btn-outline" href="#servicios">Nuestros servicios</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>🐶🐱</strong><span>Perros y gatos</span></div>
+      <div class="stat"><strong>Delivery</strong><span>Envíos seguros</span></div>
+      <div class="stat"><strong>24/7</strong><span>Consulta WhatsApp</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY / SERVICIOS -->
+<section class="delivery" id="servicios">
+  <div class="delivery-icon">🚚</div>
+  <div class="delivery-text">
+    <div class="section-tag" style="background:rgba(255,255,255,.15);color:var(--yellow);">Nuestros servicios</div>
+    <h2>Delivery · Envíos Seguros<br/>Medicina Popular y Suministros</h2>
+    <p>Medicina para mascotas (perros y gatos) directo a tu puerta. Además ofrecemos una variedad de servicios pensados para el bienestar de tu mascota.</p>
+    <ul class="delivery-list">
+      <li>Estética canina</li>
+      <li>Venta de accesorios</li>
+      <li>Exámenes de laboratorio</li>
+      <li>Transporte de mascotas</li>
+      <li>Asistencia y consulta en referencia</li>
+      <li>Medicina popular</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="productos">
+  <div class="products-header">
+    <div class="section-tag">Farmacia</div>
+    <h2 class="section-title">Nuestros Productos</h2>
+    <p class="section-sub">Selecciona los productos que necesitas y envíanos tu pedido directo por WhatsApp.</p>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <!-- cards rendered by JS -->
+  </div>
+</section>
+
+<!-- MORE BANNER -->
+<div class="more-banner">
+  <p>🔍 ¿Buscas algo más? Envía un mensaje a <strong>SerVivet Fharma ZL+C</strong> y te ayudamos.</p>
+  <a href="https://wa.me/50376803203?text=Hola%20SerVivet%2C%20busco%20un%20producto%20que%20no%20encontré%20en%20la%20página." target="_blank">💬 Consultar ahora</a>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contacto">
+  <div class="contact-info">
+    <div class="section-tag" style="background:rgba(255,255,255,.1);color:var(--green-light);">Contacto</div>
+    <h2 class="section-title">¿Tienes dudas?<br/>Escríbenos</h2>
+    <p class="section-sub">Estamos disponibles para ayudarte con pedidos, consultas y más.</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-item-icon">📱</div>
+        <div class="contact-item-text">
+          <strong>WhatsApp / Teléfono</strong>
+          +503 7680 3203
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📧</div>
+        <div class="contact-item-text">
+          <strong>Correo electrónico</strong>
+          servivet.zlmc@icloud.com
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🚚</div>
+        <div class="contact-item-text">
+          <strong>Delivery</strong>
+          Envíos seguros para perros y gatos
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>SerVivet Fharma ZL+C</span> · Medicina para mascotas · El Salvador</p>
+</footer>
+
+<!-- FLOATING WA -->
+<a class="wa-float" href="https://wa.me/50376803203" target="_blank" title="Escríbenos por WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- CART TOGGLE -->
+<button class="cart-toggle" id="cartToggle" title="Ver carrito">🛒</button>
+<div class="cart-badge" id="cartBadge">0</div>
+
+<!-- CART PANEL -->
+<div class="cart-bar" id="cartPanel">
+  <div class="cart-bar-header">
+    <span>🛒 Mi Pedido</span>
+    <button onclick="toggleCart()" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;">✕</button>
+  </div>
+  <div class="cart-bar-body" id="cartBody">
+    <p class="cart-empty">Aún no has agregado productos.</p>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total" id="cartTotal">Total: $0.00</div>
+    <button class="btn-send-wa" onclick="sendToWhatsApp()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Enviar pedido por WhatsApp
+    </button>
+    <button class="btn-clear-cart" onclick="clearCart()">🗑 Vaciar carrito</button>
+  </div>
+</div>
+
+<script>
+  const WA_NUMBER = '50376803203';
+
+  const products = [
+    {
+      id: 1,
+      name: 'Anticonceptivo',
+      price: 10,
+      desc: 'Aplicación p/canina, felina (6 meses de cobertura)',
+      emoji: '💉',
+    },
+    {
+      id: 2,
+      name: 'CaniTabs Puppy',
+      price: 5,
+      desc: 'El pack de pastillas. Excelente p/ el desarrollo y crecimiento de tu mascota.',
+      emoji: '💊',
+    },
+    {
+      id: 3,
+      name: 'Trak',
+      price: 15,
+      desc: 'Excelente controlador de pulgas y garrapatas para baños de mascotas y fumigación de áreas.',
+      emoji: '🛁',
+    },
+    {
+      id: 4,
+      name: 'Inovo Milk',
+      price: 3,
+      desc: 'Leche maternizada para cachorro de canino y felino.',
+      emoji: '🍼',
+    },
+    {
+      id: 5,
+      name: 'Amoxicillina y Ácido Clavulánico',
+      price: 1,
+      desc: 'El costo es por tableta. Antibiótico de amplio espectro.',
+      emoji: '🔬',
+    },
+  ];
+
+  let cart = {}; // id -> qty
+
+  function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    grid.innerHTML = products.map(p => `
+      <div class="product-card" id="card-${p.id}">
+        <div class="product-img-wrap">
+          <img id="img-${p.id}" src="" alt="${p.name}" style="display:none;" onload="this.style.display='block';document.getElementById('placeholder-${p.id}').style.display='none';" onerror="this.style.display='none';" />
+          <div class="product-img-placeholder" id="placeholder-${p.id}">${p.emoji}</div>
+          <span class="product-img-label">Foto próximamente</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">${p.name}</div>
+          <div class="product-price">$${p.price.toFixed(2)}</div>
+          <div class="product-desc">${p.desc}</div>
+          <button class="btn-add" id="btnadd-${p.id}" onclick="addToCart(${p.id})">
+            <span class="plus">+</span> Agregar al pedido
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addToCart(id) {
+    cart[id] = (cart[id] || 0) + 1;
+    const btn = document.getElementById(`btnadd-${id}`);
+    btn.classList.add('added');
+    btn.innerHTML = `<span class="plus">✓</span> Agregado (${cart[id]})`;
+    setTimeout(() => {
+      btn.innerHTML = `<span class="plus">+</span> Agregar más`;
+    }, 700);
+    updateCartUI();
+    openCart();
+  }
+
+  function changeQty(id, delta) {
+    cart[id] = (cart[id] || 0) + delta;
+    if (cart[id] <= 0) delete cart[id];
+    updateCartUI();
+  }
+
+  function clearCart() {
+    cart = {};
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    const body = document.getElementById('cartBody');
+    const footer = document.getElementById('cartFooter');
+    const badge = document.getElementById('cartBadge');
+    const total_el = document.getElementById('cartTotal');
+    const ids = Object.keys(cart);
+
+    if (ids.length === 0) {
+      body.innerHTML = '<p class="cart-empty">Aún no has agregado productos.</p>';
+      footer.style.display = 'none';
+      badge.classList.remove('show');
+      return;
+    }
+
+    let total = 0;
+    let totalQty = 0;
+    let html = '';
+    ids.forEach(id => {
+      const p = products.find(x => x.id == id);
+      const qty = cart[id];
+      totalQty += qty;
+      const subtotal = p.price * qty;
+      total += subtotal;
+      html += `
+        <div class="cart-item">
+          <span class="cart-item-name">${p.emoji} ${p.name}</span>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${id},-1)">−</button>
+            <span>${qty}</span>
+            <button class="qty-btn" onclick="changeQty(${id},1)">+</button>
+          </div>
+          <span class="cart-item-price">$${subtotal.toFixed(2)}</span>
+        </div>
+      `;
+    });
+
+    body.innerHTML = html;
+    footer.style.display = 'block';
+    total_el.textContent = `Total estimado: $${total.toFixed(2)}`;
+    badge.textContent = totalQty;
+    badge.classList.add('show');
+  }
+
+  function sendToWhatsApp() {
+    const ids = Object.keys(cart);
+    if (ids.length === 0) return;
+    let msg = '¡Hola SerVivet! Quiero hacer un pedido:\n\n';
+    let total = 0;
+    ids.forEach(id => {
+      const p = products.find(x => x.id == id);
+      const qty = cart[id];
+      const sub = p.price * qty;
+      total += sub;
+      msg += `• ${p.name} x${qty} → $${sub.toFixed(2)}\n`;
+    });
+    msg += `\n💰 *Total estimado: $${total.toFixed(2)}*`;
+    msg += '\n\n¿Pueden confirmar disponibilidad y coordinar el delivery? Gracias 🐾';
+    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  }
+
+  function toggleCart() {
+    const panel = document.getElementById('cartPanel');
+    panel.classList.toggle('open');
+  }
+
+  function openCart() {
+    document.getElementById('cartPanel').classList.add('open');
+  }
+
+  document.getElementById('cartToggle').addEventListener('click', toggleCart);
+
+  renderProducts();
+</script>
+</body>
+</html>
+
